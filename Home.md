@@ -1,5 +1,3 @@
-# Dysco Wiki
-
 Welcome to the Dysco wiki! Dysco is a compressing storage manager for Casacore mearement sets.
 
 ## Installation instructions
