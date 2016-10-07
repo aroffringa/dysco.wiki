@@ -42,7 +42,7 @@ and hence the compression noise will be added twice. Therefore, the '-reorder' o
 but should not be used in production.
 
 ## Parameters
-The Casacore system pass storage manager parameters to the storage manager through a so-called "Spec" Record. For Dysco, this Record
+The Casacore system pass parameters to the storage manager through a so-called "Spec" Record. For Dysco, this Record
 can hold the following fields:
 
  * dataBitCount
