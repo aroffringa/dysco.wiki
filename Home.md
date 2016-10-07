@@ -71,7 +71,7 @@ can hold the following fields:
    + StudentsT
    + TruncatedGaussian
    
-   Generally, the TruncatedGaussian distribution delivers the best results, but the Uniform distribution is a closed second.
+   Generally, the TruncatedGaussian distribution delivers the best results, but the Uniform distribution is a close second.
    Gaussian and StudentsT are not recommended.
 
  * normalization
