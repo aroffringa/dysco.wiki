@@ -34,6 +34,8 @@ The Dysco storage manager has some constraints on how the data is stored in the 
 
  * Dysco currently needs at least two time steps (or fields/spws) to be stored in the file, to be able to determine the number of rows that make up a single correlation matrix. This is not a fundamental requirement and could be fixed if required (i.e., if people nag me that this would be useful to fix).
 
+Dysco should work with multi-field and multi-spw sets, but has not been tested well on those.
+
 ## dscompress
 The program 'dscompress' allows compression of a measurement set. Note that this program is mostly aimed at testing the compression.
 For production use I highly recommend to perform compression within a pipeline in which the initial measurement sets are created.
