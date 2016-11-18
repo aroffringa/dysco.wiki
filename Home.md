@@ -21,6 +21,19 @@ DyscoStMan can not be opened by the current version. This change was needed to i
 I've carefully designed the new file format so that no more incompatible changes are necessary; i.e., the file format is
 fixed now, and all future versions of Dysco will be able to open the current files.
 
+## Observaton requirements
+The Dysco storage manager has some constraints on how the data is stored in the measurement set. As far as I know, all observatories/correlators satisfy these constraints, but it is good to be aware of these. These are the requirements:
+
+ * The measurement set has to be completely 'regular', i.e., every timestep needs to have the same structure. In particular, every timestep needs to occupy the same number of rows in the table, and the baselines have to be sorted in the same way. Almost all correlators do this, but I have heard plans for e.g. dropping a row when the row is completely flagged to save space. This is **not compatible with Dysco**.
+
+    Dysco does not require the timesteps to have all possible baselines. For example, auto-correlations can be left out, or if an antenna is not working, all correlations with that antenna can be left out, as long as every timestep has the same baselines.
+
+ * When writing data to a compressed data column, the meta data for the row to be written has to be already available in the measurement set. This is for example because Dysco needs to make a correlation matrix and therefore requires the antenna indices. In particular, the columns `ANTENNA1`, `ANTENNA2`, `DATA_DESC_ID`, `FIELD_ID` and `TIME` need to be correctly set before the compressed data row is written.
+
+    It is of course still possible to write a measurement set row by row. The only requirement is that, when a new row is added to a measurement set, the meta data columns are set before the compressed data column is written.
+
+ * Dysco currently needs at least two time steps (or fields/spws) to be stored in the file, to be able to determine the number of rows that make up a single correlation matrix. This is not a fundamental requirement and could be fixed if required (i.e., if people nag me that this would be useful to fix).
+
 ## dscompress
 The program 'dscompress' allows compression of a measurement set. Note that this program is mostly aimed at testing the compression.
 For production use I highly recommend to perform compression within a pipeline in which the initial measurement sets are created.
