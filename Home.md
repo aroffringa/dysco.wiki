@@ -26,7 +26,7 @@ The Dysco storage manager has some constraints on how the data is stored in the 
 
  * The measurement set has to be completely 'regular', i.e., every timestep needs to have the same structure. In particular, every timestep needs to occupy the same number of rows in the table, and the baselines have to be sorted in the same way. Almost all correlators do this, but I have heard plans for e.g. dropping a row when the row is completely flagged to save space. This is **not compatible with Dysco**.
 
-    Dysco does not require the timesteps to have all possible baselines. For example, auto-correlations can be left out, or if an antenna is not working, all correlations with that antenna can be left out, as long as every timestep has the same baselines.
+    Dysco does not require a measurement set to contain all possible baselines. Auto-correlations for example can be left out, or if an antenna is not working, all correlations with that antenna can be left out, as long as every timestep has the same baselines.
 
  * When writing data to a compressed data column, the meta data for the row to be written has to be already available in the measurement set. This is for example because Dysco needs to make a correlation matrix and therefore requires the antenna indices. In particular, the columns `ANTENNA1`, `ANTENNA2`, `DATA_DESC_ID`, `FIELD_ID` and `TIME` need to be correctly set before the compressed data row is written.
 
