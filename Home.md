@@ -1,7 +1,6 @@
 Welcome to the Dysco wiki! Dysco is a compressing storage manager for Casacore mearement sets.
 
-The Dysco compression technique is explained in the article "Compression of interferometric radio-astronomical data",
-A. R. Offringa (2016; http://arxiv.org/abs/1609.02019). If you use this software, please cite the paper.
+The Dysco compression technique is explained in the article "[Compression of interferometric radio-astronomical data](http://arxiv.org/abs/1609.02019)", A. R. Offringa (2016; [Bibtex](Bibtex)). If you use this software, please cite the paper.
 
 ## Installation instructions
 
