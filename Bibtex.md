@@ -1,4 +1,4 @@
-Below is Bibtex for the paper describing the Dysco-technique. Please cite this paper in scientific works that use the technique.
+Below is Bibtex for the paper describing the Dysco-technique. Please cite this paper in scientific works that make use of the technique.
 
     @ARTICLE{offringa-dysco-2016,
       author={A. R. Offringa},
