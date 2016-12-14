@@ -1,3 +1,5 @@
+Bibtex for the Dysco technique:
+
     @ARTICLE{offringa-dysco-2016,
       author={A. R. Offringa},
       journal={A\&A},
