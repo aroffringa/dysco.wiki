@@ -42,7 +42,7 @@ This can be implemented by asking Casacore to store a column with the DyscoStMan
 
 Run 'dscompress' without parameters to get help. Here's an example command:
 
-    dscompress -afnormalization -truncgaus 2.5 -fit-to-maximum -bits-per-float 4 \
+    dscompress -afnormalization -truncgaus 2.5 -bits-per-float 4 \
        -bits-per-weight 12 -column DATA -column WEIGHT_SPECTRUM obs.ms
 
 It might be that this command does not decrease the size of the measurement set because, depending on the previously used storage
