@@ -38,8 +38,7 @@ Dysco should work with multi-field and multi-spw sets, but has not been tested w
 ## dscompress
 The program 'dscompress' allows compression of a measurement set. Note that this program is mostly aimed at testing the compression.
 For production use I highly recommend to perform compression within a pipeline in which the initial measurement sets are created.
-This can be implemented by asking Casacore to store a column with the DyscoStMan. For LOFAR, Dysco was implemented in DPPP, and
-using DPPP is the recommended way to compress a LOFAR measurement set.
+This can be implemented by asking Casacore to store a column with the DyscoStMan. For LOFAR, Dysco was implemented in DPPP, and using DPPP is the recommended way to compress a LOFAR measurement set. For the MWA, Dysco can be enabled since Cotter version 4.
 
 Run 'dscompress' without parameters to get help. Here's an example command:
 
