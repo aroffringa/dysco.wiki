@@ -20,7 +20,7 @@ DyscoStMan can not be opened by the current version. This change was needed to i
 I've carefully designed the new file format so that no more incompatible changes are necessary; i.e., the file format is
 fixed now, and all future versions of Dysco will be able to open the current files.
 
-## Observaton requirements
+## Observation requirements
 The Dysco storage manager has some constraints on how the data is stored in the measurement set. As far as I know, all observatories/correlators satisfy these constraints, but it is good to be aware of these. These are the requirements:
 
  * The measurement set has to be completely 'regular', i.e., every timestep needs to have the same structure. In particular, every timestep needs to occupy the same number of rows in the table, and the baselines have to be sorted in the same way. Almost all correlators do this, but I have heard plans for e.g. dropping a row when the row is completely flagged to save space. This is **not compatible with Dysco**.
