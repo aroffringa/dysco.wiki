@@ -14,6 +14,8 @@ To install:
 
 To be able to open compressed measurement sets, the dysco library ("libdyscostman.so") must be in your path.
 
+By default, Dysco will be build with machine dependent optimisations (the '-march=native' option of gcc). To be able to use the compiled code on nodes of different types, the option "-DPORTABLE=True" can be added.
+
 ## File format compatibility
 I have changed the file format of Dysco on 2016-10-01, which means that observations packed with the older
 DyscoStMan can not be opened by the current version. This change was needed to insert a missing keyword in the file.
