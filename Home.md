@@ -17,10 +17,7 @@ To be able to open compressed measurement sets, the dysco library ("libdyscostma
 By default, Dysco will be build with machine dependent optimisations (the '-march=native' option of gcc). To be able to use the compiled code on nodes of different types, the option "-DPORTABLE=True" can be added.
 
 ## File format compatibility
-I have changed the file format of Dysco on 2016-10-01, which means that observations packed with the older
-DyscoStMan can not be opened by the current version. This change was needed to insert a missing keyword in the file.
-I've carefully designed the new file format so that no more incompatible changes are necessary; i.e., the file format is
-fixed now, and all future versions of Dysco will be able to open the current files.
+The file format of Dysco was fixed on 2016-10-01. I've carefully designed the file format so that no compatibility-affecting changes will be necessary; i.e., all future versions of Dysco will be able to open the current files.
 
 ## Observation requirements
 The Dysco storage manager has some constraints on how the data is stored in the measurement set. As far as I know, all observatories/correlators satisfy these constraints, but it is good to be aware of these. These are the requirements:
