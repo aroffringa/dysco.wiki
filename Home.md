@@ -61,18 +61,18 @@ can hold the following fields:
  
    An integer, representing the number of bits used for each float in a data column, such as DATA or CORRECTED_DATA. Note that each
    visibility contains two floats (the real and imaginary). It must be set to a proper value even if only a weight column is compressed.
-   Typical values for this are 4-12 bits, which compresses the data by a factor from 16 to 2.7.
+   Typical values for this are 4-12 bits, which compresses the data by a factor from 16 to 2.7. A value of 8 is generally acceptable, and adds in most cases less than 1% noise. Every extra bit divides the added noise by two. For LOFAR, it was decided that a 1% noise increase is acceptable, but to make sure that is also not exceeded in exceptional cases, the default was set to 10 for LOFAR. Because the MWA has smaller "stations" (tiles), which generate noisier data that is more easily compressed by Dysco, 8 bits is sufficient for MWA data.
    
    Note that Dysco currently only supports a particular set of bit counts: 2, 3, 4, 6, 8, 10, 12 and 16.
    
  * weightBitCount
  
    An integer, the number of bits used for each float in the WEIGHT_SPECTRUM column. Note that Dysco will use a single weight for all
-   polarizations, so Dysco will typically compress the weight volume already by a factor of 4. Using 12 bits is very safe and
-   changes the weights insignificantly. Lower bit counts are possible, but because 12 bits compresses the weights already by
-   a factor of 11, the resulting weight volume from 12 bit compression is often factors lower than the data column volume.
+   polarizations, so Dysco will typically compress the weight volume already by a factor of 4. Using 12 bits is recommended, as it has a very low error (it
+   changes the weights insignificantly). Lower bit counts are possible, but because 12 bits compresses the weights already by
+   a factor of 11 (because of avoid storing the 4 polarization individually), the resulting weight volume from 12 bit compression is often factors lower than the data column volume.
    
-   As for the data bit count, the supported settings are 2, 3, 4, 6, 8, 10, 12 and 16 bits.
+   Similar to the data bit count, the supported settings are 2, 3, 4, 6, 8, 10, 12 and 16 bits.
    
  * distribution
 
@@ -91,16 +91,16 @@ can hold the following fields:
    A string specifying how to normalize the data before quantization. This can be either "AF", "RF" or "Row". AF means
    Antenna-Frequency normalization, RF means Row-Frequency normalization and Row means per-row normalization. Row normalization
    is not stable and is *not* recommended. AF and RF normalization produce very similar results. For reasonably noise data,
-   AF is the recommended method. In high SNR cases, RF normalization might be better.
+   AF is the recommended method. In high SNR cases, RF normalization might be better, but uses slightly more space. If unknown, use AF.
  
  * studentTNu
  
-   When using the StudentsT distribution, this value specifies the degrees of freedom of the distribution.
+   When using the StudentsT distribution, this value specifies the degrees of freedom of the distribution. Not relevant for normal compression.
  
  * distributionTruncation
  
    When using the TruncatedGaussian distribution, this value specifies where to truncate the distribution, relative to the standard
-   deviation. In Offringa (2016), values of 1.5, 2.5 and 3.5 were tested, and 2.5 seemed to be generally best, in particular
+   deviation. In Offringa (2016), values of 1.5, 2.5 and 3.5 were tested, and 2.5 seemed to be generally best and is the recommended value, in particular
    in combination with AF normalization. With RF normalization, 1.5 was slightly more accurate.
 
 All fields are case sensitive.
