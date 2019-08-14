@@ -16,6 +16,9 @@ To be able to open compressed measurement sets, the dysco library ("libdyscostma
 
 By default, Dysco will be build with machine dependent optimisations (the '-march=native' option of gcc). To be able to use the compiled code on nodes of different types, the option "-DPORTABLE=True" can be added.
 
+## Compression advices
+Dysco works best on data that has already been RFI flagged. It also works better on noise data, a somewhat counter-intuitive aspect of the algorithm. This comes from the fact that Dysco adds some noise to the data which is (more or less) relative to the signal strength in the data. If the data has low S/N ratio, that added noise is well below the system noise.
+
 ## File format compatibility
 The file format of Dysco was fixed on 2016-10-01. I've carefully designed the file format so that no compatibility-affecting changes will be necessary; i.e., all future versions of Dysco will be able to open the current files.
 
